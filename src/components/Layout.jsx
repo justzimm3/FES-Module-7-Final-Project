@@ -1,3 +1,4 @@
+import { Outlet } from "react-router-dom";
 import reactLogo from "../assets/react.svg";
 import viteLogo from "../assets/vite.svg";
 import Nav from "./Nav.jsx";
@@ -8,7 +9,7 @@ function Layout() {
       <Nav />
 
       <main className="main">
-        <h1>Simplified Flix</h1>
+        <Outlet />
       </main>
 
       <footer>
