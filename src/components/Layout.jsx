@@ -7,17 +7,32 @@ import Nav from "./Nav.jsx";
 function Layout() {
 
   const [search, setSearch] = useState(null); // { term, page }
+  const [movies, setMovies] = useState([]);
+  const [totalResults, setTotalResults] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   function startSearch(term, page) {
     setSearch({ term, page });
+    setLoading(true);
+    setError("");
   }
 
   return (
     <>
-      <Nav startSearch={startSearch} />
+      <Nav
+        search={search}
+        startSearch={startSearch}
+        setMovies={setMovies}
+        setTotalResults={setTotalResults}
+        setLoading={setLoading}
+        setError={setError}
+      />
 
       <main className="main">
-        <Outlet context={{ search }} />
+        <Outlet
+          context={{ search, startSearch, movies, totalResults, loading, error }}
+        />
       </main>
 
       <footer>

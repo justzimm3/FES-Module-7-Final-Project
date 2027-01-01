@@ -1,17 +1,60 @@
-import logo from "../assets/fes-logo.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../api.js";
+import logo from "../assets/fes-logo.png";
 
-function Nav({ startSearch }) {
-  const navigate = useNavigate();
+function Nav({
+  search,
+  startSearch,
+  setMovies,
+  setTotalResults,
+  setLoading,
+  setError,
+}) {
   const [query, setQuery] = useState("");
+  const navigate = useNavigate();
+
+  // Fetch movies whenever there is a new search or page
+  useEffect(() => {
+    if (!search) return;
+
+    let ignore = false; // true once a newer search has replaced this one
+
+    async function fetchMovies() {
+      try {
+        const response = await fetch(
+          `${API_URL}&type=movie&page=${search.page}&s=${encodeURIComponent(search.term)}`,
+        );
+        const data = await response.json();
+        if (ignore) return;
+
+        // OMDb sends Response: "False" plus an Error message when a search fails
+        if (data.Response === "False") {
+          setError(data.Error);
+        } else {
+          setMovies(data.Search);
+          setTotalResults(Number(data.totalResults));
+        }
+      } catch {
+        if (ignore) return;
+        setError("Something went wrong. Please try again.");
+      }
+      setLoading(false);
+    }
+
+    fetchMovies();
+
+    return () => {
+      ignore = true;
+    };
+  }, [search, setMovies, setTotalResults, setLoading, setError]);
 
   function handleSubmit(event) {
     event.preventDefault(); // stop the form from reloading the page
     const term = query.trim();
     if (!term) return;
-      startSearch(term, 1);
-      navigate("/");
+    startSearch(term, 1);
+    navigate("/");
   }
 
   return (
