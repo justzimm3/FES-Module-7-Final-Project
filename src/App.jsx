@@ -1,5 +1,7 @@
+import Layout from "./components/Layout.jsx";
+
 function App() {
-  return <h1>Simplified Flix</h1>;
+  return <Layout />;
 }
 
 export default App;
