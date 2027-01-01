@@ -22,6 +22,7 @@ function sortMovies(movies, sort) {
 function Home() {
   const {
     search,
+    startSearch,
     movies,
     totalResults,
     loading,
@@ -33,6 +34,13 @@ function Home() {
   const showMovies = search && !loading && !error;
   const firstResult = search ? (search.page - 1) * 10 + 1 : 0;
   const lastResult = firstResult + movies.length - 1;
+  // 10 movies per page, and OMDb only allows up to page 100
+  const totalPages = Math.min(Math.ceil(totalResults / 10), 100);
+
+  function changePage(page) {
+    startSearch(search.term, page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   return (
     <>
@@ -85,6 +93,32 @@ function Home() {
             <MovieCard key={movie.imdbID} movie={movie} />
           ))}
       </div>
+      
+      {showMovies && totalPages > 1 && (
+        <div className="pagination">
+          <button
+            className="pagination__button"
+            type="button"
+            aria-label="Previous page"
+            disabled={search.page === 1}
+            onClick={() => changePage(search.page - 1)}
+          >
+            <i className="fa-solid fa-angle-left"></i>
+          </button>
+          <p className="pagination__info">
+            Page {search.page} of {totalPages}
+          </p>
+          <button
+            className="pagination__button"
+            type="button"
+            aria-label="Next page"
+            disabled={search.page === totalPages}
+            onClick={() => changePage(search.page + 1)}
+          >
+            <i className="fa-solid fa-angle-right"></i>
+          </button>
+        </div>
+      )}
     </>
   );
 }
