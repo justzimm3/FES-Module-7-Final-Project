@@ -1,4 +1,5 @@
 import { useOutletContext } from "react-router-dom";
+import MovieCard from "../components/MovieCard.jsx";
 
 function Home() {
   const { search, movies, loading, error } = useOutletContext();
@@ -8,11 +9,11 @@ function Home() {
   if (error) return <p>{error}</p>;
 
   return (
-    <ul>
+    <div className="movies-grid">
       {movies.map((movie) => (
-        <li key={movie.imdbID}>{movie.Title}</li>
+        <MovieCard key={movie.imdbID} movie={movie} />
       ))}
-    </ul>
+    </div>
   );
 }
 
