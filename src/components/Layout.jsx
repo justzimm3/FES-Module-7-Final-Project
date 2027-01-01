@@ -1,9 +1,12 @@
 import reactLogo from "../assets/react.svg";
 import viteLogo from "../assets/vite.svg";
+import Nav from "./Nav.jsx";
 
 function Layout() {
   return (
     <>
+      <Nav />
+
       <main className="main">
         <h1>Simplified Flix</h1>
       </main>
