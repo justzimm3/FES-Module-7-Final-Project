@@ -68,10 +68,18 @@ function Home() {
         </div>
       </div>
 
-      {loading && <p className="message">Loading...</p>}
       {error && <p className="message">{error}</p>}
 
       <div className="movies-grid">
+        {loading &&
+          Array.from({ length: 10 }, (_, index) => (
+            <div className="movie-card--skeleton" key={index}>
+              <div className="movie-card__img--skeleton"></div>
+              <div className="movie-card__title--skeleton"></div>
+              <div className="movie-card__year--skeleton"></div>
+            </div>
+          ))}
+
         {showMovies &&
           sortMovies(movies, sort).map((movie) => (
             <MovieCard key={movie.imdbID} movie={movie} />
