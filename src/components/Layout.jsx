@@ -11,6 +11,7 @@ function Layout() {
   const [totalResults, setTotalResults] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [sort, setSort] = useState("default");
 
   function startSearch(term, page) {
     setSearch({ term, page });
@@ -31,7 +32,16 @@ function Layout() {
 
       <main className="main">
         <Outlet
-          context={{ search, startSearch, movies, totalResults, loading, error }}
+          context={{
+            search,
+            startSearch,
+            movies,
+            totalResults,
+            loading,
+            error,
+            sort,
+            setSort,
+          }}
         />
       </main>
 
