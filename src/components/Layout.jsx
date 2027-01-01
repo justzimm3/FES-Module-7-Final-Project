@@ -1,15 +1,23 @@
+import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import reactLogo from "../assets/react.svg";
 import viteLogo from "../assets/vite.svg";
 import Nav from "./Nav.jsx";
 
 function Layout() {
+
+  const [search, setSearch] = useState(null); // { term, page }
+
+  function startSearch(term, page) {
+    setSearch({ term, page });
+  }
+
   return (
     <>
-      <Nav />
+      <Nav startSearch={startSearch} />
 
       <main className="main">
-        <Outlet />
+        <Outlet context={{ search }} />
       </main>
 
       <footer>

@@ -1,6 +1,19 @@
 import logo from "../assets/fes-logo.png";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-function Nav() {
+function Nav({ startSearch }) {
+  const navigate = useNavigate();
+  const [query, setQuery] = useState("");
+
+  function handleSubmit(event) {
+    event.preventDefault(); // stop the form from reloading the page
+    const term = query.trim();
+    if (!term) return;
+      startSearch(term, 1);
+      navigate("/");
+  }
+
   return (
     <nav className="nav">
       <div className="logo">
@@ -10,7 +23,7 @@ function Nav() {
         </div>
       </div>
 
-      <form className="search-form">
+      <form className="search-form" onSubmit={handleSubmit}>
         <div className="search-form__group">
           <input
             className="search-form__input"
@@ -18,6 +31,8 @@ function Nav() {
             placeholder="Search movies..."
             aria-label="Search movies"
             required
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
           />
           <button
             className="search-form__button"
